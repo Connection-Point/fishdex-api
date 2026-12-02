@@ -224,7 +224,7 @@ class Presenter
 
     public function encounter(FishEncounter $e, bool $detail = false): array
     {
-        $e->loadMissing(['species.names', 'species.images', 'primaryMedia', 'trip', 'region']);
+        $e->loadMissing(['species.names', 'species.images', 'primaryMedia', 'trip', 'region', 'user']);
 
         $data = [
             'id' => $e->public_id,
@@ -238,6 +238,8 @@ class Presenter
             'encounter_type' => $e->encounter_type,
             'physical_outcome' => $e->physical_outcome,
             'caught_at' => $e->caught_at?->toIso8601String(),
+            'time_of_day' => $e->effectiveTimeOfDay($e->user?->timezone)?->value,
+            'location_name' => $e->location_name,
             'length_cm' => $e->length_cm,
             'weight_kg' => $e->weight_kg,
             'method' => $e->method,
@@ -250,6 +252,7 @@ class Presenter
             $e->loadMissing('media');
             $data += [
                 'tackle_notes' => $e->tackle_notes,
+                'gear' => ['rod' => $e->gear_rod, 'reel' => $e->gear_reel, 'lure' => $e->gear_lure],
                 'notes' => $e->notes,
                 'location' => $e->location_precise, // owner only — endpoint is owner-scoped
                 'location_visibility' => $e->location_visibility,

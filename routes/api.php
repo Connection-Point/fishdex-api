@@ -55,6 +55,7 @@ Route::middleware(['auth:sanctum', 'touch', 'throttle:api'])->group(function () 
     // Encounters (journal)
     Route::get('encounters', [EncounterController::class, 'index']);
     Route::post('encounters', [EncounterController::class, 'store'])->middleware('idempotent');
+    Route::get('encounters/gear', [EncounterController::class, 'gear']);
     Route::get('encounters/{id}', [EncounterController::class, 'show']);
     Route::patch('encounters/{id}', [EncounterController::class, 'update']);
     Route::delete('encounters/{id}', [EncounterController::class, 'destroy']);

@@ -12,6 +12,7 @@ use App\Domain\Shared\Enums\ConfidenceBand;
 use App\Domain\Shared\Enums\Decision;
 use App\Domain\Shared\Enums\EncounterStatus;
 use App\Domain\Shared\Enums\IdentificationSource;
+use App\Domain\Shared\Enums\TimeOfDay;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -25,8 +26,8 @@ class FishEncounter extends Model
     protected $fillable = [
         'user_id', 'trip_id', 'species_id', 'identification_request_id', 'primary_media_id', 'status',
         'identification_source', 'confidence_band', 'is_verified', 'decision', 'decision_at', 'collect_eligible',
-        'encounter_type', 'physical_outcome', 'caught_at', 'length_cm', 'weight_kg', 'method', 'tackle_notes',
-        'location_precise', 'geohash5', 'region_id', 'country_id', 'location_visibility', 'notes', 'weather', 'client_uuid',
+        'encounter_type', 'physical_outcome', 'caught_at', 'time_of_day', 'length_cm', 'weight_kg', 'method', 'tackle_notes',
+        'gear_rod', 'gear_reel', 'gear_lure', 'location_precise', 'location_name', 'geohash5', 'region_id', 'country_id', 'location_visibility', 'notes', 'weather', 'client_uuid',
     ];
 
     /** Mirror DB defaults so freshly created models are complete. */
@@ -45,6 +46,7 @@ class FishEncounter extends Model
             'identification_source' => IdentificationSource::class,
             'confidence_band' => ConfidenceBand::class,
             'decision' => Decision::class,
+            'time_of_day' => TimeOfDay::class,
             'is_verified' => 'boolean',
             'collect_eligible' => 'boolean',
             'decision_at' => 'datetime',
@@ -95,5 +97,15 @@ class FishEncounter extends Model
     public function isConfirmed(): bool
     {
         return $this->status === EncounterStatus::Confirmed && $this->species_id !== null;
+    }
+
+    /** Time of day the user picked, or the one implied by caught_at in their timezone. */
+    public function effectiveTimeOfDay(?string $timezone = null): ?TimeOfDay
+    {
+        if ($this->time_of_day) {
+            return $this->time_of_day;
+        }
+
+        return $this->caught_at ? TimeOfDay::fromTime($this->caught_at, $timezone ?? 'Asia/Kuala_Lumpur') : null;
     }
 }
