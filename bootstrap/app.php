@@ -35,11 +35,13 @@ return Application::configure(basePath: dirname(__DIR__))
             SetLocaleFromHeader::class,
             EnsureAppVersionSupported::class,
         ]);
+        // Stripe signs its webhook; it can't send a CSRF token.
+        $middleware->validateCsrfTokens(except: ['stripe/webhook']);
         $middleware->alias([
             'idempotent' => IdempotencyKey::class,
             'touch' => TouchLastActive::class,
         ]);
-        $middleware->redirectGuestsTo(fn (Request $r) => $r->is('admin*') ? '/admin/login' : null);
+        $middleware->redirectGuestsTo(fn (Request $r) => $r->is('admin*') ? '/admin/login' : ($r->is('premium*') ? '/premium' : null));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $isApi = fn (Request $request) => $request->is('api', 'api/*');

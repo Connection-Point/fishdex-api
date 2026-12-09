@@ -18,6 +18,7 @@ class CronController extends Controller
         'fishdex:release-waiting-scans',
         'fishdex:rollup-ai-usage',
         'fishdex:purge',
+        'fishdex:sync-plans',
     ];
 
     public function daily(Request $request): JsonResponse

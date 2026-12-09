@@ -2,6 +2,7 @@
 
 namespace App\Http\Api\V1\Presenters;
 
+use App\Domain\Billing\Services\PlanSync;
 use App\Domain\Cards\Models\FishCard;
 use App\Domain\Catalogue\Models\FishSpecies;
 use App\Domain\Catalogue\Models\RarityTier;
@@ -47,12 +48,28 @@ class Presenter
                 'units' => $user->units,
                 'default_location_visibility' => $user->default_location_visibility,
                 'plan' => $user->plan,
+                'premium' => $this->premium($user),
                 'beta_ai_consent' => $user->beta_ai_consent,
                 'created_at' => $user->created_at?->toIso8601String(),
             ];
         }
 
         return $data;
+    }
+
+    /** Where Premium comes from and until when. Null when the user has never subscribed. */
+    private function premium(User $user): ?array
+    {
+        $sub = app(PlanSync::class)->current($user);
+
+        return $sub ? [
+            'source' => $sub->provider,
+            'status' => $sub->status,
+            'active' => $sub->grantsPremium(),
+            'interval' => $sub->plan_interval,
+            'current_period_end' => $sub->current_period_end?->toIso8601String(),
+            'cancel_at_period_end' => $sub->cancel_at_period_end,
+        ] : null;
     }
 
     public function rarity(?RarityTier $tier): ?array

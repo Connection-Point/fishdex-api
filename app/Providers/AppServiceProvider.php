@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Domain\Admin\AdminAuditObserver;
 use App\Domain\Admin\Models\Admin;
+use App\Domain\Billing\Stripe\StripeApiGateway;
+use App\Domain\Billing\Stripe\StripeGateway;
 use App\Domain\Cards\Models\CardSet;
 use App\Domain\Cards\Models\FishCard;
 use App\Domain\Catalogue\Models\ConservationAssessment;
@@ -46,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(SettingsService::class);
         $this->app->singleton(RarityResolver::class);
         $this->app->scoped(CandidateMatcher::class);
+        $this->app->singleton(StripeGateway::class, StripeApiGateway::class);
     }
 
     public function boot(): void

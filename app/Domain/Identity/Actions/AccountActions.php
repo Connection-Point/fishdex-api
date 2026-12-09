@@ -2,6 +2,7 @@
 
 namespace App\Domain\Identity\Actions;
 
+use App\Domain\Billing\Services\StripeBilling;
 use App\Domain\Catalogue\Models\Country;
 use App\Domain\Identity\Models\SocialAccount;
 use App\Domain\Identity\Models\User;
@@ -11,6 +12,7 @@ use App\Domain\Shared\Support\Problem;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Throwable;
 
 class AccountActions
 {
@@ -89,6 +91,12 @@ class AccountActions
         $user->forceFill(['status' => 'pending_deletion', 'deletion_requested_at' => now()])->save();
         $user->tokens()->delete();
         $user->devices()->update(['fcm_token' => null]);
+
+        try {
+            app(StripeBilling::class)->stopRenewals($user);
+        } catch (Throwable $e) {
+            report($e); // never block a deletion request; the purge cancels it anyway
+        }
     }
 
     /** After the grace period: remove photos and personal data, then the account. */

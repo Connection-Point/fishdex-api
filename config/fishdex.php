@@ -23,6 +23,25 @@ return [
         'cron_secret' => env('CRON_SECRET'),
     ],
 
+    // Premium subscriptions. Stripe sells it on the web (outside the app, per Google Play's
+    // payments policy); Google Play Billing will sell it inside the app. Both feed users.plan.
+    'billing' => [
+        'stripe' => [
+            'secret' => env('STRIPE_SECRET'),
+            'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+            // Prices are found by lookup key, so no price IDs need to go in .env.
+            'prices' => [
+                'monthly' => env('STRIPE_PRICE_MONTHLY', 'fishdex_premium_monthly'),
+                'yearly' => env('STRIPE_PRICE_YEARLY', 'fishdex_premium_yearly'),
+            ],
+            // Used by fishdex:stripe-setup when it creates the product (amounts in sen).
+            'currency' => env('STRIPE_CURRENCY', 'myr'),
+            'amounts' => ['monthly' => 990, 'yearly' => 7900],
+        ],
+        // Statuses that keep Premium on. past_due = Stripe is retrying a failed renewal (grace).
+        'active_statuses' => ['active', 'trialing', 'past_due'],
+    ],
+
     'catalogue' => [
         'default_card_set' => env('FISHDEX_DEFAULT_CARD_SET', 'MY-S1'),
         'cache_ttl' => 3600,

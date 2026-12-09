@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Domain\Billing\Services\StripeBilling;
 use App\Domain\Identification\Models\IdentificationAttempt;
 use App\Domain\Identity\Actions\AccountActions;
 use App\Domain\Identity\Models\User;
@@ -40,6 +41,7 @@ class PurgeData extends Command
             ->where('status', 'pending_deletion')
             ->where('deletion_requested_at', '<=', now()->subDays(config('fishdex.account_deletion_grace_days')))
             ->each(function (User $user) use ($accounts, &$users) {
+                app(StripeBilling::class)->cancelForDeletedAccount($user);
                 $accounts->purge($user);
                 $users++;
             });
