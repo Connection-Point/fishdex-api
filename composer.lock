@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9eba569b7cd5093c3b361f1fecc5967c",
+    "content-hash": "acb31179a5bab95f49c1c3c1065ccd50",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -7267,16 +7267,16 @@
         },
         {
             "name": "stripe/stripe-php",
-            "version": "v23.1.0",
+            "version": "v24.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/stripe/stripe-php.git",
-                "reference": "6694b4d8826927896c9a1e57a26a8dbffb69f732"
+                "reference": "de33b89b68a161a0792323fe369f1eb6a33a8568"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/6694b4d8826927896c9a1e57a26a8dbffb69f732",
-                "reference": "6694b4d8826927896c9a1e57a26a8dbffb69f732",
+                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/de33b89b68a161a0792323fe369f1eb6a33a8568",
+                "reference": "de33b89b68a161a0792323fe369f1eb6a33a8568",
                 "shasum": ""
             },
             "require": {
@@ -7288,7 +7288,8 @@
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "3.94.0",
                 "phpstan/phpstan": "^1.2",
-                "phpunit/phpunit": "^8.0 || ^9.0"
+                "phpunit/phpunit": "^8.0 || ^9.0",
+                "symfony/var-dumper": "^5.4 || ^6.4 || ^7.4 || ^8.0"
             },
             "type": "library",
             "extra": {
@@ -7323,9 +7324,9 @@
             ],
             "support": {
                 "issues": "https://github.com/stripe/stripe-php/issues",
-                "source": "https://github.com/stripe/stripe-php/tree/v23.1.0"
+                "source": "https://github.com/stripe/stripe-php/tree/v24.0.0"
             },
-            "time": "2026-11-19T03:46:04+00:00"
+            "time": "2026-12-17T20:04:04+00:00"
         },
         {
             "name": "symfony/cache",
@@ -13109,5 +13110,5 @@
         "ext-pcntl": "8.3",
         "ext-posix": "8.3"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }
